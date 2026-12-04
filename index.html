@@ -204,18 +204,26 @@ footer span:last-child{margin-left:auto}
 }
 /* v3: one idea per screen */
 .hero{padding-bottom:clamp(40px,6vw,88px)}
+.hero h1{font-size:clamp(46px,6.2vw,104px);white-space:nowrap}
 .sh{pointer-events:none}
 .hz{position:absolute;top:-9%;height:36%;width:12.05%;z-index:9;cursor:pointer}
 .sumbox{position:absolute;left:-3%;right:-3%;top:24%;bottom:-24%;padding:2.4% 3% 0;overflow:hidden;z-index:8;pointer-events:none;animation:sumin .9s cubic-bezier(.2,.8,.2,1) both}
 .fan .sheetbox{width:100%}
 .sheet{font-size:calc(1.25*var(--u))}
-.pick{margin-top:clamp(36px,6vw,84px);text-align:center}
-.pick-h{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:8px 22px}
-.pick-h h2{font-size:clamp(30px,3.4vw,48px);line-height:1}
-.pick-h .lead{font-size:clamp(18px,1.6vw,22px)}
-.pick-h .ghost{font-size:16px;padding:9px 16px;border-radius:14px;align-self:center}
-.pick .astamps{margin:26px 0 6px}
-.arule{min-height:3.6em}
+.fan{margin-bottom:9%}
+.again{position:absolute;right:0;top:101%;z-index:10;font-size:16px;padding:9px 16px;border-radius:14px;cursor:pointer}
+.howto{padding-bottom:0}
+.howto .wrap,.faq .wrap{max-width:980px}
+.howto h2{margin-bottom:30px}
+.hw{background:linear-gradient(135deg,#F6F0FF,#EEF6FF);border:1.5px solid var(--line);border-radius:clamp(20px,2.6vw,32px);padding:clamp(18px,3vw,40px)}
+.hw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(18px,2.4vw,30px)}
+.hw-tabs button{padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:17px;color:var(--ink);white-space:nowrap}
+.hw-tabs button:hover{border-color:var(--violet-2)}
+.hw-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.hw-p{display:none;max-width:72ch;font-size:17px;min-height:11em}
+.hw-p.on{display:block}
+.hw-p .how{margin-top:0}
+.hw-p p+.steps{margin-top:14px}
 #share,.private{min-height:88svh;display:grid;align-content:center}
 .lead{text-wrap:balance}
 .cine .lead{max-width:44ch;margin:20px auto 0}
@@ -243,6 +251,7 @@ details>p{padding:0 0 24px;max-width:60ch}
 @media (max-width:960px){
  .nav ul{display:none}.nav .wrap{justify-content:space-between}
  .hero-grid,.two{grid-template-columns:minmax(0,1fr)}
+ .hero h1{font-size:clamp(46px,9vw,84px)}
  .two.flip>.copy{order:0}
  .fan{width:100%;margin:10% 0 0}
  .astamps{justify-content:flex-start;overflow-x:auto;padding:6px var(--pad) 12px;margin-inline:calc(-1*var(--pad));scrollbar-width:none}
@@ -256,7 +265,7 @@ details>p{padding:0 0 24px;max-width:60ch}
 @media (max-width:640px){
  :root{--sec:72px}
  body{font-size:17px}
- h1{font-size:clamp(46px,14vw,64px)}
+ h1,.hero h1{font-size:clamp(44px,13.6vw,64px)}
  h2{font-size:clamp(36px,10.5vw,48px)}
  .nav .wrap{height:64px}.nav .logo img{height:32px}
  html{scroll-padding-top:76px}
@@ -265,8 +274,18 @@ details>p{padding:0 0 24px;max-width:60ch}
  .cta{margin-top:26px}.cta>*{flex:1 1 100%;justify-content:center;min-width:0}
  .hero .pillx{font-size:19px}
  .soon{white-space:normal;font-size:16px;padding:12px 18px}
- .arule{min-height:5.6em;font-size:17px}
- .pick-h{flex-direction:column;align-items:center}
+ .sw,.sheet{--u:1cqw}
+ .astage .sw,.astage .sheet{--u:1.9cqw}
+ .astage .sheet{aspect-ratio:auto;font-size:inherit}
+ .astage .s-body{grid-template-columns:1fr;gap:0}
+ .astage .s-pose{height:calc(9*var(--u));margin-bottom:calc(2.4*var(--u))}
+ .astage .s-stamp{left:auto;right:4%;top:calc(1.6*var(--u));width:calc(13*var(--u))}
+ .astage .s-top span,.astage .s-meta span:last-child{display:none}
+ .astage{padding:24px 3% 48px}
+ .again{top:calc(100% + 4px)}
+ .fan{margin-bottom:64px}
+ .hw-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*clamp(18px,3vw,40px));padding-inline:clamp(18px,3vw,40px);scrollbar-width:none}
+ .hw-tabs button{font-size:15px;padding:8px 14px}
  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .tab{padding:10px 12px 13px}.tab b{font-size:15px}
  .post{width:100%;margin-top:-4%}
@@ -314,7 +333,8 @@ details>p{padding:0 0 24px;max-width:60ch}
    <figure class="sh intro" style="--i:3;--d2:.25;--c:#00BF76" data-l="Your File in Full"><img src="assets/sheet3.webp" alt="" width="560" height="670"></figure>
    <figure class="sh intro" style="--i:4;--d2:2.25;--c:#F86655" data-l="File Archetype"><img src="assets/sheet4.webp" alt="" width="560" height="670"></figure>
    <figure class="sh intro" style="--i:5;--d2:6.25;--c:#1B1A18" data-l="Hidden Files"><img src="assets/sheet5.webp" alt="" width="560" height="670"></figure>
-   <div class="sumbox"><div class="sheetbox" id="sheetbox" aria-live="polite"></div></div>
+   <div class="sumbox"><div class="sheetbox" id="herosheet" aria-live="polite"></div></div>
+   <button type="button" class="ghost again" id="again">File another one ↻</button>
    <i class="hz" style="left:13.86%"></i>
    <i class="hz" style="left:25.91%"></i>
    <i class="hz" style="left:37.95%"></i>
@@ -323,12 +343,16 @@ details>p{padding:0 0 24px;max-width:60ch}
    <i class="hz" style="left:74.09%"></i>
   </div>
  </div>
- <div class="wrap">
-  <div class="pick rv" id="archetypes">
-   <div class="pick-h"><h2>Seven file archetypes.</h2><p class="lead">Which one is your file?</p><button type="button" class="ghost" id="again">File another one ↻</button></div>
-   <div class="astamps" id="astamps" role="group" aria-label="Archetypes"></div>
-   <p class="arule" id="arule"></p>
-  </div>
+</section>
+
+<section id="archetypes">
+ <div class="glow v" style="width:760px;height:760px;right:-300px;top:-60px"></div>
+ <div class="wrap center">
+  <h2 class="rv">Seven file archetypes.</h2>
+  <p class="lead rv" style="margin-top:20px">Which one is your file?</p>
+  <div class="astamps rv" id="astamps" role="group" aria-label="Archetypes"></div>
+  <div class="astage rv"><div class="sheetbox" id="sheetbox" aria-live="polite"></div></div>
+  <p class="arule" id="arule"></p>
  </div>
 </section>
 
@@ -375,35 +399,41 @@ details>p{padding:0 0 24px;max-width:60ch}
  </div>
 </section>
 
-<section class="faq" id="how">
+<section class="howto" id="how">
  <div class="wrap">
   <h2 class="rv">How to use Filly</h2>
-  <div class="rv">
-  <details id="recap"><summary>Recap</summary><div class="hb"><p>In a Figma Design file, open the Tools tab, find Filly and run it. The first time in a file, three short screens show what it does.</p><ol class="steps">
+  <div class="hw rv">
+   <div class="hw-tabs" role="tablist" aria-label="How to use Filly"><button type="button" role="tab" aria-selected="true" aria-controls="recap">Recap</button><button type="button" role="tab" aria-selected="false" aria-controls="ht-archetypes">Archetypes</button><button type="button" role="tab" aria-selected="false" aria-controls="ht-share">Share</button><button type="button" role="tab" aria-selected="false" aria-controls="ht-fix">Fix it</button><button type="button" role="tab" aria-selected="false" aria-controls="ht-ping">Ping Filly</button><button type="button" role="tab" aria-selected="false" aria-controls="ht-privacy">Privacy</button></div>
+   <div class="hw-p on" role="tabpanel" id="recap"><p>In a Figma Design file, open the Tools tab, find Filly and run it. The first time in a file, three short screens show what it does.</p><ol class="steps">
     <li><b>Pick the pages</b> Filly should read. Big file? Pick fewer pages and it goes faster.</li>
     <li><b>Click Start filing.</b> Keep Figma open while Filly reads. Stop filing stops at any time, and nothing changes in your file.</li>
     <li><b>When Filly is done,</b> a new page appears at the bottom of your Pages list, named “📠 Filed by Filly · date · time”. Older recaps stay.</li>
-   </ol></div></details>
-  <details><summary>Archetypes</summary><div class="hb"><p>Your file gets the trait it shows the most. The second one becomes the subtitle. A very small file gets the Design Joker. The numbers on these sheets are examples.</p></div></details>
-  <details><summary>Share</summary><div class="hb"><ul class="how">
+   </ol></div>
+   <div class="hw-p" role="tabpanel" id="ht-archetypes"><p>Your file gets the trait it shows the most. The second one becomes the subtitle. A very small file gets the Design Joker. The numbers on these sheets are examples.</p></div>
+   <div class="hw-p" role="tabpanel" id="ht-share"><ul class="how">
     <li><b>Before you send:</b> click a sheet to leave it out of the PDF and the ZIP. Turn on Redact the file name for a client file.</li>
     <li><b>Summary:</b> two PNG images, 16:9 and vertical.</li>
     <li><b>All the sheets:</b> a ZIP of PNG images, or a PDF.</li>
     <li><b>Animated sheets:</b> download a summary as a video. If the download is not available, select a sheet, open the Export panel, pick Animated, then Export frame.</li>
-   </ul></div></details>
-  <details><summary>Fix it</summary><div class="hb"><ul class="how">
+   </ul></div>
+   <div class="hw-p" role="tabpanel" id="ht-fix"><ul class="how">
    <li><b>Missing fonts:</b> Filly shows the texts. Change the font next to A?, in the Typography panel on the right.</li>
    <li><b>Unstyled text:</b> Filly applies your text styles where font, weight and size match, then offers to create the missing ones. You choose which ones, rename them, and can undo.</li>
    <li><b>Frames without auto layout and default layer names:</b> Filly opens them one screen at a time in Ping Filly.</li>
    <li><b>Not interested in a block?</b> Hover it and click the cross. “Show” brings everything back.</li>
-  </ul></div></details>
-  <details><summary>Ping Filly</summary><div class="hb"><ul class="how">
+  </ul></div>
+   <div class="hw-p" role="tabpanel" id="ht-ping"><ul class="how">
     <li><b>To use a prompt:</b> click Copy prompt, click the Figma Agent icon at the top left of Figma, paste and send. Keep the layer selected so the agent works on it. You can add your own details before sending.</li>
     <li><b>For unnamed layers:</b> keep the screen selected, open quick actions (<kbd>⌘ + /</kbd> on Mac, <kbd>Ctrl + /</kbd> on Windows), paste “Rename layers” and press Enter.</li>
-   </ul></div></details>
-  <details><summary>Privacy</summary><div class="hb"><p>Filly runs inside Figma. Its only network request loads the Figtree typeface from Google Fonts. Nothing from your file is sent. It has no account and no server, and collects nothing. It saves a short summary of its last readings in your file, with Figma's own plugin storage. Nobody else receives it.</p></div></details>
+   </ul></div>
+   <div class="hw-p" role="tabpanel" id="ht-privacy"><p>Filly runs inside Figma. Its only network request loads the Figtree typeface from Google Fonts. Nothing from your file is sent. It has no account and no server, and collects nothing. It saves a short summary of its last readings in your file, with Figma's own plugin storage. Nobody else receives it.</p></div>
   </div>
-  <h3 class="rv" id="faq">FAQ</h3>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="wrap">
+  <h2 class="rv">FAQ</h2>
   <div class="rv">
 <details><summary>Does it change my file?</summary><p>Only when you click a button. Reading your file never changes it. A recap adds one new page.</p></details>
 <details><summary>Does it use AI credits?</summary><p>The plugin uses none. The prompts you paste into Figma Agent use your AI credits.</p></details>
@@ -471,22 +501,24 @@ const seen = (el, cb, th = .35) => new IntersectionObserver(es => es.forEach(e =
   { k: "unnamed-unknown", n: ["Unnamed", "Unknown."], sub: "And a little Creative Chaos.", st: [4035, 21, 5, 388, 5560, 11430], rule: "40% of your layers or more still have a default name." }];
   const LAB = ["frames", "frames in auto layout", "local components", "instances", "vectors", "layers still unnamed"], COL = ["#FFFFFF", "#5B3DF5", "#111111", "#F5F5F7", "#FF7A59"];
   const fmt = (v, i) => v.toLocaleString("en-US") + (i === 1 ? "%" : "");
-  const box = $("#sheetbox"), bar = $("#astamps"), rule = $("#arule");
+  const make = (box, bar, rule, again, auto) => {
   const mk = () => { const w = document.createElement("div"); w.className = "sw off"; w.innerHTML = `<div class="sheet"><div class="s-top"><img src="assets/logo.webp" alt=""><span>11 NOV 2026 · 15:12</span></div><div class="s-meta"><span>Checkout Redesign</span><span>File Nº FF-15I-111126</span></div><div class="s-body"><div><p class="s-hey">You’ve been Filed!</p><p class="s-name"></p><p class="s-sub"></p><img class="s-pose" alt=""></div><div><div class="s-stats">${LAB.map((l, i) => `<div><b></b><span>${l}</span>${i === 5 ? "<small>out of 24,318 layers</small>" : ""}</div>`).join("")}</div><div class="s-font"><b>Inter</b>4,112 text layers<small>Signature font</small></div><div class="s-colors">Top Colors<div>${COL.map(c => `<span><i style="background:${c}"></i><em>${c}</em></span>`).join("")}</div></div></div></div><div class="s-foot"><span>YOUR FILE IN FULL EFFECT BY FILLY</span><span>08 / 08 · FILED OK ✓</span></div><img class="s-stamp" alt=""></div>`; box.appendChild(w); return w; };
   const L = [mk(), mk()]; let front = 0, cur = -1, busy = false, user = false, timer = 0;
   const fill = (w, a, anim) => { w.querySelector(".s-name").innerHTML = a.n.join("<br>"); w.querySelector(".s-sub").textContent = a.sub; w.querySelector(".s-pose").src = "assets/ap-" + a.k + ".webp";
     const st = w.querySelector(".s-stamp"); st.src = "assets/stamp-" + a.k + ".webp"; st.classList.remove("press"); if (anim) { void st.offsetWidth; st.classList.add("press"); }
     const bs = [...w.querySelectorAll(".s-stats b")]; if (!anim) { bs.forEach((b, i) => b.textContent = fmt(a.st[i], i)); return; }
     const t0 = performance.now(), D = 700; const step = t => { const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3); bs.forEach((b, i) => b.textContent = fmt(Math.round(a.st[i] * e), i)); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
-  A.forEach((a, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "astamp"; b.style.setProperty("--r", [-6, 4, -5, 5, -7, 6, -8][i] + "deg"); b.innerHTML = `<img src="assets/stamp-${a.k}.webp" alt="" width="340" height="340"><span>${a.n.join(" ").replace(".", "")}</span>`; b.addEventListener("click", () => { user = true; clearInterval(timer); show(i); }); bar.appendChild(b); });
-  const mark = i => { [...bar.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); rule.innerHTML = "<b>What gets you there</b>" + A[i].rule; };
+  if (bar) A.forEach((a, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "astamp"; b.style.setProperty("--r", [-6, 4, -5, 5, -7, 6, -8][i] + "deg"); b.innerHTML = `<img src="assets/stamp-${a.k}.webp" alt="" width="340" height="340"><span>${a.n.join(" ").replace(".", "")}</span>`; b.addEventListener("click", () => { user = true; clearInterval(timer); show(i); }); bar.appendChild(b); });
+  const mark = i => { if (!bar) return; [...bar.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); rule.innerHTML = "<b>What gets you there</b>" + A[i].rule; };
   function show(i) { if (i === cur || busy) return; const a = A[i], f = L[front], b = L[1 - front]; mark(i);
     if (cur < 0 || RM) { fill(f, a, !RM && cur >= 0); f.classList.remove("off"); cur = i; return; }
     busy = true; cur = i; b.style.zIndex = 1; f.style.zIndex = 2; b.classList.remove("off", "fall"); fill(b, a, true);
     f.style.setProperty("--fr", (i % 2 ? -9 : 9) + "deg"); f.classList.add("fall");
     setTimeout(() => { f.classList.add("off"); f.classList.remove("fall"); front = 1 - front; busy = false; }, 620); }
   show(0);
-  $("#again").addEventListener("click", () => show((cur + 1) % A.length)); }
+  if (again) again.addEventListener("click", () => show((cur + 1) % A.length));
+  if (auto && !RM) seen(box, v => { clearInterval(timer); if (v && !user) timer = setInterval(() => show((cur + 1) % A.length), 3400); }, .5); };
+  make($("#herosheet"), null, null, $("#again"), false); make($("#sheetbox"), $("#astamps"), $("#arule"), null, true); }
 
 /* share: copy the line */
 $("#copyb").addEventListener("click", e => { const t = $("#postline").textContent, b = e.currentTarget; const ok = () => { b.textContent = "Copied."; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copy text"; b.classList.remove("ok"); }, 1800); };
@@ -515,6 +547,11 @@ $("#copyb").addEventListener("click", e => { const t = $("#postline").textConten
   tabs.forEach((b, j) => b.addEventListener("click", () => go(j)));
   const hash = () => { if (location.hash === "#ping-filly") go(2); }; addEventListener("hashchange", hash); hash();
   requestAnimationFrame(upd); }
+
+/* how to use: one panel at a time */
+{ const tb = $$(".hw-tabs button"), pn = $$(".hw-p"); const pick = k => { tb.forEach((b, j) => b.setAttribute("aria-selected", j === k)); pn.forEach((x, j) => x.classList.toggle("on", j === k)); };
+  tb.forEach((b, k) => b.addEventListener("click", () => pick(k)));
+  if (location.hash === "#recap") { pick(0); $("#how").scrollIntoView(); } }
 
 </script>
 </body>
