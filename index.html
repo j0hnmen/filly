@@ -202,95 +202,123 @@ footer span:last-child{margin-left:auto}
  .sh.intro,.fan .sum,.stk,.pillx::after{animation:none}
  .sw{transition:none}
 }
-/* v3: one idea per screen */
-.hero{padding-bottom:clamp(40px,6vw,88px)}
-.hero h1{font-size:clamp(46px,6.2vw,104px);white-space:nowrap}
-.sh{pointer-events:none}
-.hz{position:absolute;top:-9%;height:36%;width:12.05%;z-index:9;cursor:pointer}
-.sumbox{position:absolute;left:-3%;right:-3%;top:24%;bottom:-24%;padding:2.4% 3% 0;overflow:hidden;z-index:8;pointer-events:none;animation:sumin .9s cubic-bezier(.2,.8,.2,1) both}
-.fan .sheetbox{width:100%}
+/* v3 (4 Dec): everything is sized so that a section fits a laptop screen */
+:root{--sec:clamp(64px,8vw,120px)}
+body{font-size:17px}
+h2{font-size:clamp(32px,4.4vw,64px);line-height:.96}
+.lead{font-size:clamp(17px,1.5vw,21px);text-wrap:balance}
+html{scroll-padding-top:80px}
+.nav .wrap{height:64px}.nav .logo img{height:32px}.nav .pillx{flex:none}
+.nav ul a{font-size:15px;padding:7px 11px}
+.chipx{font-size:18px;padding:7px 15px 7px 12px;border-radius:14px}.chipx svg{width:20px;height:20px}
+.fpill{font-size:16px;padding:8px 16px 8px 13px}.fpill img{height:20px}
+.pillx{font-size:18px;padding:12px 22px 12px 17px;border-radius:16px}.pillx img{height:23px}
+.ghost{font-size:17px;padding:11px 18px;border-radius:16px}
+/* hero: centred copy, three recap sheets on each side */
+.hero{position:relative;min-height:calc(100svh - 65px);display:grid;align-content:center;text-align:center;padding-block:clamp(28px,5vh,64px)}
+.hcopy{display:grid;justify-items:center;max-width:860px;margin-inline:auto;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,min(6.6vw,13svh),104px);line-height:.94;white-space:nowrap;margin:22px 0 20px}
+.hero h1 span{color:var(--violet)}
+.hero .lead{max-width:32ch}
+.hero .cta{justify-content:center;margin-top:28px}
+.hero .note{justify-content:center}
+.sheets{position:absolute;inset:0;pointer-events:none}
+.sh{position:absolute;left:auto;top:auto;width:clamp(100px,min(13vw,24svh),210px);margin:0;z-index:1;transform:none;rotate:var(--r);pointer-events:auto;cursor:default;animation:shin .8s cubic-bezier(.2,1.2,.3,1) both;animation-delay:calc(.15s + var(--i)*.07s);transition:none}
+.sh img{filter:drop-shadow(0 14px 26px rgba(30,10,80,.18));transition:transform .3s cubic-bezier(.3,1.4,.4,1)}
+.sh.on,.sh:hover{z-index:3}
+.sh.on img,.sh:hover img{transform:scale(1.1) translateY(-3%)}
+.sh::after{font-size:clamp(11px,1vw,15px)}
+.sh:nth-child(1){--r:-9deg;--dx:-60px;left:3%;top:7%}
+.sh:nth-child(2){--r:7deg;--dx:-60px;left:8%;top:37%}
+.sh:nth-child(3){--r:-6deg;--dx:-60px;left:2.5%;top:65%}
+.sh:nth-child(4){--r:8deg;--dx:60px;right:3%;top:8%}
+.sh:nth-child(5){--r:-7deg;--dx:60px;right:8%;top:38%}
+.sh:nth-child(6){--r:6deg;--dx:60px;right:2.5%;top:66%}
+@keyframes shin{from{opacity:0;translate:var(--dx) 30px}}
+/* archetypes */
 .sheet{font-size:calc(1.25*var(--u))}
-.fan{margin-bottom:9%}
-.again{position:absolute;right:0;top:101%;z-index:10;font-size:16px;padding:9px 16px;border-radius:14px;cursor:pointer}
-.howto{padding-bottom:0}
-.howto .wrap,.faq .wrap{max-width:980px}
-.howto h2{margin-bottom:30px}
-.hw{background:linear-gradient(135deg,#F6F0FF,#EEF6FF);border:1.5px solid var(--line);border-radius:clamp(20px,2.6vw,32px);padding:clamp(18px,3vw,40px)}
-.hw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(18px,2.4vw,30px)}
-.hw-tabs button{padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:17px;color:var(--ink);white-space:nowrap}
-.hw-tabs button:hover{border-color:var(--violet-2)}
-.hw-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.hw-p{display:none;max-width:72ch;font-size:17px;min-height:11em}
-.hw-p.on{display:block}
-.hw-p .how{margin-top:0}
-.hw-p p+.steps{margin-top:14px}
-#share,.private{min-height:88svh;display:grid;align-content:center}
-.lead{text-wrap:balance}
-.cine .lead{max-width:44ch;margin:20px auto 0}
-.cine h2{margin-top:24px}
-.player{margin:clamp(28px,4vw,52px) auto 0;width:min(100%,1040px,calc(62svh*16/9));scroll-margin-top:110px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.tab{position:relative;text-align:left;padding:12px 14px 15px;border-radius:16px;border:1.5px solid var(--line);background:#fff;overflow:hidden;opacity:.6;transition:opacity .25s,box-shadow .25s}
-.tab small{display:block;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:3px}
-.tab b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
+.astamps{margin:24px 0 2px;gap:clamp(2px,1vw,14px)}
+.astamp{flex:0 1 124px;font-size:14px;gap:6px}
+.astamp img{max-width:88px}
+.astage{padding:20px 4% 40px}
+.astage .sheetbox{width:min(100%,760px,max(400px,calc((100svh - 470px)*1.767)))}
+.arule{font-size:clamp(16px,1.4vw,19px);min-height:3.2em;margin-top:0}
+.arule b{font-size:12.5px;margin-bottom:5px}
+/* tour */
+.cine .lead{max-width:44ch;margin:16px auto 0}
+.cine h2{margin-top:20px}
+.player{margin:clamp(22px,3vw,36px) auto 0;width:min(100%,960px,max(440px,calc((100svh - 340px)*16/9)));scroll-margin-top:84px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tab{position:relative;text-align:left;padding:9px 13px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;overflow:hidden;opacity:.6;transition:opacity .25s,box-shadow .25s}
+.tab small{display:block;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:2px}
+.tab b{display:block;font-size:16px;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
 .tab i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--violet-2);transform:scaleX(0);transform-origin:0 50%}
 .tab:hover{opacity:.85}
 .tab[aria-pressed=true]{opacity:1;box-shadow:var(--shadow)}
-.film{aspect-ratio:16/9;border-radius:clamp(14px,2vw,26px);overflow:hidden;background:#F6F0FF;box-shadow:0 30px 80px rgba(60,20,140,.18),0 0 0 1.5px rgba(122,47,224,.10)}
+.film{aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#F6F0FF;box-shadow:0 26px 70px rgba(60,20,140,.18),0 0 0 1.5px rgba(122,47,224,.10)}
 .film.vert{aspect-ratio:9/16}
 .film video{display:block;width:100%;height:100%;object-fit:cover}
-.steps li{cursor:default;padding:10px 0 10px 46px;border:0;border-radius:0}
-.steps li::before{left:0;top:8px}
-.steps{margin-top:18px}
-.faq h3{font-size:clamp(28px,3vw,40px);margin:clamp(48px,6vw,80px) 0 22px;letter-spacing:-.02em}
-.hb{padding:0 0 26px;max-width:70ch;font-size:17px}
-.hb .how{margin-top:0}
-details p{padding:0;max-width:none}
-details>p{padding:0 0 24px;max-width:60ch}
-.nav .pillx{flex:none}
+/* share, private */
+.copy h2{margin:18px 0 16px}
+.sharev{max-width:540px;margin-inline:auto;width:100%}
+.private .f{width:clamp(90px,10vw,140px)}
+/* how to use: a tinted card with pills; the FAQ stays an accordion */
+.howto{padding-bottom:0}
+.howto .wrap,.faq .wrap{max-width:940px}
+.howto h2{margin-bottom:26px}
+.hw{background:linear-gradient(135deg,#F6F0FF,#EEF6FF);border:1.5px solid var(--line);border-radius:clamp(20px,2.6vw,30px);padding:clamp(18px,3vw,36px)}
+.hw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(16px,2.2vw,26px)}
+.hw-tabs button{padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:16px;color:var(--ink);white-space:nowrap}
+.hw-tabs button:hover{border-color:var(--violet-2)}
+.hw-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.hw-p{display:none;max-width:72ch;font-size:16.5px;min-height:10em}
+.hw-p.on{display:block}
+.hw-p .how{margin-top:0;font-size:16.5px;gap:11px}
+.hw-p p+.steps{margin-top:12px}
+.steps li{cursor:default;padding:8px 0 8px 44px;border:0;border-radius:0;font-size:16.5px}
+.steps li::before{left:0;top:6px;width:30px;height:30px}
+.steps{margin-top:14px;gap:4px}
+.faq h2{margin-bottom:24px}
+summary{font-size:19px;padding:16px 44px 16px 0}summary::after{top:10px;font-size:27px}
+details p{padding:0 0 20px;max-width:60ch}
+.lock .wd b{font-size:clamp(60px,9vw,132px)}.lock .wd span{font-size:clamp(18px,2.4vw,34px)}.lock .fz{width:clamp(100px,13vw,180px)}
+.final{padding-bottom:var(--sec)}
+@media (max-height:760px) and (min-width:961px){
+ :root{--sec:clamp(48px,8vh,72px)}
+}
 @media (max-width:960px){
  .nav ul{display:none}.nav .wrap{justify-content:space-between}
- .hero-grid,.two{grid-template-columns:minmax(0,1fr)}
- .hero h1{font-size:clamp(46px,9vw,84px)}
+ .two{grid-template-columns:minmax(0,1fr)}
  .two.flip>.copy{order:0}
- .fan{width:100%;margin:10% 0 0}
+ .hero{min-height:0}
+ .sheets{position:relative;inset:auto;height:clamp(150px,42vw,340px);margin:clamp(36px,8vw,64px) auto 0;width:min(100%,720px)}
+ .sh:nth-child(n){left:calc(37% + (var(--i) - 2.5)*13%);right:auto;top:calc(var(--d2)*1.6%);width:26%;--r:calc((var(--i) - 2.5)*6deg);--dx:0px}
  .astamps{justify-content:flex-start;overflow-x:auto;padding:6px var(--pad) 12px;margin-inline:calc(-1*var(--pad));scrollbar-width:none}
- .astamp{flex:0 0 96px;font-size:13px}
- #share,.private{min-height:0}
- .player{width:min(100%,1040px)}
+ .astamp{flex:0 0 92px;font-size:13px}
 }
 @media (max-width:700px){
- .player{width:min(100%,calc(66svh*9/16))}
+ .player{width:min(100%,max(250px,calc((100svh - 300px)*9/16)))}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tab b{font-size:15px}
 }
 @media (max-width:640px){
- :root{--sec:72px}
- body{font-size:17px}
- h1,.hero h1{font-size:clamp(44px,13.6vw,64px)}
- h2{font-size:clamp(36px,10.5vw,48px)}
- .nav .wrap{height:64px}.nav .logo img{height:32px}
- html{scroll-padding-top:76px}
- .hero{padding-top:28px}
- .hero h1{margin:20px 0 18px}
- .cta{margin-top:26px}.cta>*{flex:1 1 100%;justify-content:center;min-width:0}
- .hero .pillx{font-size:19px}
+ :root{--sec:64px}
+ h2{font-size:clamp(30px,9vw,42px)}
+ .hero{padding-top:32px}
+ .hero h1{font-size:clamp(34px,11.4vw,60px);margin:18px 0 16px}
+ .cta{margin-top:24px}.cta>*{flex:1 1 100%;justify-content:center;min-width:0}
  .soon{white-space:normal;font-size:16px;padding:12px 18px}
- .sw,.sheet{--u:1cqw}
+ .astage .sheetbox{width:100%}
  .astage .sw,.astage .sheet{--u:1.9cqw}
  .astage .sheet{aspect-ratio:auto;font-size:inherit}
  .astage .s-body{grid-template-columns:1fr;gap:0}
  .astage .s-pose{height:calc(9*var(--u));margin-bottom:calc(2.4*var(--u))}
  .astage .s-stamp{left:auto;right:4%;top:calc(1.6*var(--u));width:calc(13*var(--u))}
  .astage .s-top span,.astage .s-meta span:last-child{display:none}
- .astage{padding:24px 3% 48px}
- .again{top:calc(100% + 4px)}
- .fan{margin-bottom:64px}
- .hw-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*clamp(18px,3vw,40px));padding-inline:clamp(18px,3vw,40px);scrollbar-width:none}
+ .astage{padding:20px 3% 40px}
+ .hw-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*clamp(18px,3vw,36px));padding-inline:clamp(18px,3vw,36px);scrollbar-width:none}
  .hw-tabs button{font-size:15px;padding:8px 14px}
- .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .tab{padding:10px 12px 13px}.tab b{font-size:15px}
  .post{width:100%;margin-top:-4%}
- .chipx{font-size:19px}
- summary{font-size:19px;padding:18px 40px 18px 0}
  footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}footer span:last-child{margin-left:0}
 }
 </style>
@@ -318,30 +346,22 @@ details>p{padding:0 0 24px;max-width:60ch}
 <section class="hero">
  <div class="glow v" style="width:760px;height:760px;left:-320px;top:-260px"></div>
  <div class="glow b" style="width:820px;height:820px;right:-300px;top:160px"></div>
- <div class="wrap hero-grid">
-  <div>
+ <div class="wrap">
+  <div class="hcopy">
    <span class="fpill"><img src="assets/figma.png" alt="" width="23" height="35">A Plugin for Figma</span>
-   <h1>Your Figma<br>file,<br>recapped.</h1>
+   <h1>Your Figma file,<br><span>recapped.</span></h1>
    <p class="lead">Filly turns your Figma file into a recap you can share, then helps you tidy it up.</p>
    <div class="cta"><span data-cta="hero"></span><a class="ghost" href="#how">How to use Filly ↓</a></div>
    <p class="note"><img src="assets/pose-check.webp" alt="" width="500" height="511">Nothing leaves your computer.</p>
   </div>
-  <div class="fan" id="fan" role="img" aria-label="Six colored recap sheets fanned out behind a white summary sheet.">
-   <figure class="sh intro" style="--i:0;--d2:6.25;--c:#A259FF" data-l="Unnamed Layers"><img src="assets/sheet0.webp" alt="" width="560" height="670"></figure>
-   <figure class="sh intro" style="--i:1;--d2:2.25;--c:#00B3FC" data-l="Top Colors"><img src="assets/sheet1.webp" alt="" width="560" height="670"></figure>
-   <figure class="sh intro" style="--i:2;--d2:.25;--c:#F24E1E" data-l="Signature Font"><img src="assets/sheet2.webp" alt="" width="560" height="670"></figure>
-   <figure class="sh intro" style="--i:3;--d2:.25;--c:#00BF76" data-l="Your File in Full"><img src="assets/sheet3.webp" alt="" width="560" height="670"></figure>
-   <figure class="sh intro" style="--i:4;--d2:2.25;--c:#F86655" data-l="File Archetype"><img src="assets/sheet4.webp" alt="" width="560" height="670"></figure>
-   <figure class="sh intro" style="--i:5;--d2:6.25;--c:#1B1A18" data-l="Hidden Files"><img src="assets/sheet5.webp" alt="" width="560" height="670"></figure>
-   <div class="sumbox"><div class="sheetbox" id="herosheet" aria-live="polite"></div></div>
-   <button type="button" class="ghost again" id="again">File another one ↻</button>
-   <i class="hz" style="left:13.86%"></i>
-   <i class="hz" style="left:25.91%"></i>
-   <i class="hz" style="left:37.95%"></i>
-   <i class="hz" style="left:49.99%"></i>
-   <i class="hz" style="left:62.04%"></i>
-   <i class="hz" style="left:74.09%"></i>
-  </div>
+ </div>
+ <div class="sheets" id="fan" role="img" aria-label="Six colored recap sheets, three on each side of the title.">
+  <figure class="sh" style="--i:0;--d2:6.25;--c:#A259FF" data-l="Unnamed Layers"><img src="assets/sheet0.webp" alt="" width="560" height="670"></figure>
+  <figure class="sh" style="--i:1;--d2:2.25;--c:#00B3FC" data-l="Top Colors"><img src="assets/sheet1.webp" alt="" width="560" height="670"></figure>
+  <figure class="sh" style="--i:2;--d2:.25;--c:#F24E1E" data-l="Signature Font"><img src="assets/sheet2.webp" alt="" width="560" height="670"></figure>
+  <figure class="sh" style="--i:3;--d2:.25;--c:#00BF76" data-l="Your File in Full"><img src="assets/sheet3.webp" alt="" width="560" height="670"></figure>
+  <figure class="sh" style="--i:4;--d2:2.25;--c:#F86655" data-l="File Archetype"><img src="assets/sheet4.webp" alt="" width="560" height="670"></figure>
+  <figure class="sh" style="--i:5;--d2:6.25;--c:#1B1A18" data-l="Hidden Files"><img src="assets/sheet5.webp" alt="" width="560" height="670"></figure>
  </div>
 </section>
 
@@ -482,13 +502,12 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$(".rv").forEach(el => io.observe(el));
 const seen = (el, cb, th = .35) => new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), { threshold: th }).observe(el);
 
-/* hero: the six sheets, one at a time; fixed hit zones so a lifted sheet never slips from under the pointer */
-{ const sh = $$("#fan .sh"), hz = $$("#fan .hz"); let k = -1, t = 0, hold = false;
+/* hero: the six recap sheets around the title; one lifts at a time, hover holds it */
+{ const sh = $$("#fan .sh"); let k = -1, t = 0, hold = false;
   const on = i => sh.forEach((x, j) => x.classList.toggle("on", j === i));
-  sh.forEach(s => s.addEventListener("animationend", () => s.classList.remove("intro")));
-  hz.forEach((h, i) => { h.addEventListener("pointerenter", () => { hold = true; on(i); }); h.addEventListener("pointerleave", () => { hold = false; on(-1); }); });
+  sh.forEach(s => { s.addEventListener("pointerenter", () => { hold = true; on(-1); }); s.addEventListener("pointerleave", () => hold = false); });
   const tick = () => { if (hold) return; k = (k + 1) % (sh.length + 2); on(k < sh.length ? k : -1); };
-  if (!RM) seen($("#fan"), v => { clearInterval(t); if (v) t = setInterval(tick, 1400); }, .5); }
+  if (!RM) seen($("#fan"), v => { clearInterval(t); if (v) t = setInterval(tick, 1500); }, .4); }
 
 /* archetypes */
 { const A = [
@@ -518,7 +537,7 @@ const seen = (el, cb, th = .35) => new IntersectionObserver(es => es.forEach(e =
   show(0);
   if (again) again.addEventListener("click", () => show((cur + 1) % A.length));
   if (auto && !RM) seen(box, v => { clearInterval(timer); if (v && !user) timer = setInterval(() => show((cur + 1) % A.length), 3400); }, .5); };
-  make($("#herosheet"), null, null, $("#again"), false); make($("#sheetbox"), $("#astamps"), $("#arule"), null, true); }
+  make($("#sheetbox"), $("#astamps"), $("#arule"), null, true); }
 
 /* share: copy the line */
 $("#copyb").addEventListener("click", e => { const t = $("#postline").textContent, b = e.currentTarget; const ok = () => { b.textContent = "Copied."; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copy text"; b.classList.remove("ok"); }, 1800); };
