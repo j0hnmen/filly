@@ -796,22 +796,10 @@ html:not(.go) .hcopy.ctr .cta>*{animation-play-state:paused}
  .hz .stp:nth-child(5){margin-left:0}
 }
 @media (max-width:640px) and (max-height:720px){.hz .stps{grid-template-columns:repeat(4,60px);gap:0 10px}.hz .stp{width:60px}.hz .stps .stp:nth-child(n+5){transform:translateX(35px)}}
-/* v8: scroll entrances, section by section (no opacity) */
+/* v8b: scroll entrances, simplified: each block rises a little, one after the other, nothing else */
 .rv,.rv.in{translate:none;clip-path:none;transition:none}
-[data-a]{--dd:calc(var(--i,0)*90ms);transition:translate .85s cubic-bezier(.2,.8,.2,1) var(--dd),scale .7s cubic-bezier(.2,.8,.2,1) var(--dd),clip-path .85s cubic-bezier(.2,.8,.2,1) var(--dd)}
-[data-a=rise]{translate:0 42px;clip-path:inset(0 -60px 100% -60px)}
-[data-a=rise].in{translate:0 0;clip-path:inset(-60px)}
-[data-a=pop]{scale:0}
-[data-a=pop].in{scale:1}
-[data-a=card]{translate:0 110px;scale:.92;transition:translate 1s cubic-bezier(.2,.8,.2,1) var(--dd),scale 1s cubic-bezier(.2,.8,.2,1) var(--dd)}
-[data-a=card].in{translate:0 0;scale:1}
-[data-a=side]{translate:140px 30px;transition:translate 1.1s cubic-bezier(.2,.8,.2,1) var(--dd)}
-[data-a=side].in{translate:0 0}
-[data-a=words]{transition:none}
-[data-a=words] .wl{display:inline-block;clip-path:inset(-20% -10% -12% -10%);vertical-align:top}
-[data-a=words] .wv{display:inline-block;translate:0 115%;transition:translate .8s cubic-bezier(.2,.8,.2,1) calc(var(--dd) + var(--wi)*70ms)}
-[data-a=words].in .wv{translate:0 0}
-.stk[data-a=pop]{transition-delay:calc(var(--dd) + .2s)}
+[data-a]{translate:0 36px;transition:translate .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
+[data-a].in{translate:0 0}
 @media (prefers-reduced-motion:reduce){
  .gl,.hero h1 .w,.fu,.pin,.hs{animation:none;opacity:1;transform:none}
  .pap.in,.pap.out,.fxb{animation-duration:.01s}
@@ -1082,12 +1070,11 @@ const ARCH = (() => { const A = [
 /* scroll entrances: every block of every section arrives on its own, in reading order, without opacity.
    rise = masked line coming up, words = title word by word, pop = scale from 0, card = big block coming up, side = from the right */
 { const PLAN = [
-    ["#fix-it", [[".hd .chipx", "pop"], [".hd h2:not(.vh)", "words"], [".hd .lead", "rise"], [".hd .pillx", "pop"], [".tabs .tab", "pop"], [".film", "card"]]],
-    ["#share", [[".chipx", "pop"], ["h2", "words"], [".lead", "rise"], [".sharev>img", "side"], [".stk", "pop"], [".post", "card"]]],
-    ["#how", [["h2", "words"], [".hw", "card"], [".hw-tabs button", "pop"]]],
-    ["#faq", [["h2", "words"], ["details", "rise"], [".support", "rise"]]],
-    ["#get", [[".fpill", "pop"], [".lockf", "card"], ["[data-cta] a", "pop"], [".fnote", "rise"]]],
-    ["footer", [[".wrap>*", "rise"]]]];
+    ["#fix-it", [[".hds", "rise"], [".player", "rise"]]],
+    ["#share", [[".copy", "rise"], [".sharev", "rise"]]],
+    ["#how", [["h2", "rise"], [".hw", "rise"]]],
+    ["#faq", [["h2", "rise"], ["h2 + div", "rise"], [".support", "rise"]]],
+    ["#get", [[".fpill", "rise"], [".lockf", "rise"], ["[data-cta]", "rise"], [".fnote", "rise"]]]];
   const els = [];
   PLAN.forEach(([s, list]) => { const sec = $(s); if (!sec) return; list.forEach(([q, a]) => sec.querySelectorAll(q).forEach(el => { if (el.dataset.a) return; el.dataset.a = a; els.push(el);
     if (a === "words") { const t = el.textContent; el.innerHTML = t.split(/(\s+)/).map((w, k) => /\s/.test(w) ? w : `<span class="wl"><span class="wv" style="--wi:${k / 2}">${w}</span></span>`).join(""); el.setAttribute("aria-label", t); } })); });
