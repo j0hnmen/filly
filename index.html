@@ -734,6 +734,7 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
  .hz .archi{transform:translateX(calc(-100% - 80px))}
  .hero.lit .hz .archi{transform:none}
  .hero .hcopy,.hero .sides{transform:none}
+ .hcopy.ctr .cta>*{animation:none}
  .ah{margin:0;font-size:clamp(22px,2vw,30px);line-height:1.15}
  .ah span{display:block;font-size:.78em;margin-top:4px}
  .hz .stps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:start;gap:6px 10px;margin-top:clamp(14px,2.6svh,26px)}
@@ -778,6 +779,21 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
  .hz #again{margin-top:6px}
 }
 @media (max-width:640px) and (max-height:720px){.hz .stp{flex-basis:68px;width:68px}.ah{margin-top:10px;font-size:18px}.hz .arule strong{font-size:22px}.hz .arule{font-size:14px}}
+/* v7g: the two hero buttons pop in one after the other (scale, like the chip in the film), no mask */
+.hcopy.ctr .cta.fu{animation:none;clip-path:none;transform:none}
+.hcopy.ctr .cta>*{animation:pop .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--t) + .05s)}
+.hcopy.ctr .cta>*+*{animation-delay:calc(var(--t) + .17s)}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+html:not(.go) .hcopy.ctr .cta>*{animation-play-state:paused}
+/* v7h: phones — stamps back in a grid, 4 + 3, big enough to read */
+@media (max-width:640px){
+ .hz .stps{display:grid;grid-template-columns:repeat(4,74px);justify-content:center;overflow:visible;gap:2px 12px;margin:10px 0 0;padding:4px 0 0;-webkit-mask:none;mask:none}
+ .hz .stp{width:74px;flex:none}
+ .hz .stp:nth-child(5){grid-column:1/2;margin-left:43px}
+ .hz .stps .stp:nth-child(n+5){transform:translateX(43px)}
+ .hz .stp:nth-child(5){margin-left:0}
+}
+@media (max-width:640px) and (max-height:720px){.hz .stps{grid-template-columns:repeat(4,60px);gap:0 10px}.hz .stp{width:60px}.hz .stps .stp:nth-child(n+5){transform:translateX(35px)}}
 @media (prefers-reduced-motion:reduce){
  .gl,.hero h1 .w,.fu,.pin,.hs{animation:none;opacity:1;transform:none}
  .pap.in,.pap.out,.fxb{animation-duration:.01s}
@@ -785,6 +801,7 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
  .rv,.rv.in{translate:none;clip-path:none;transition:none}.fu,.nav,.sides .hs{animation:none}
  .hz .archi{transform:none}
  .hero .hcopy,.hero .sides{transform:none}
+ .hcopy.ctr .cta>*{animation:none}
  .hpinw{height:auto}.hero{position:relative;top:auto;height:auto}.hz{position:relative;inset:auto;height:calc(100svh - 65px);pointer-events:auto}.hz .feedw{transform:none}.hz .archb{opacity:1;transform:none}.archi{transform:none}.aanch{top:auto;bottom:calc(100svh - 65px)}
 }
 </style>
@@ -1018,7 +1035,7 @@ const ARCH = (() => { const A = [
     setTimeout(() => { n.classList.add("in"); feed.appendChild(n); pap = n; setTimeout(() => { n.classList.remove("in"); fax.classList.remove("busy"); busy = false; stamp(n, 60); }, 520); }, old ? 260 : 0); }
   A.forEach((a, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "stp"; b.setAttribute("aria-label", a.n); b.setAttribute("aria-pressed", "false"); b.style.setProperty("--r", [-7, 5, -5, 6, -6, 7, -8][i] + "deg");
     b.innerHTML = `<img src="assets/st-${a.k}.webp" alt="" width="320" height="320">`;
-    b.addEventListener("click", () => { show(i); if (VM.matches) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: RM ? "auto" : "smooth" }); }); bar.appendChild(b); });
+    b.addEventListener("click", () => show(i)); bar.appendChild(b); });
   const random = () => { if (busy) return setTimeout(random, 400); let i; do i = Math.floor(Math.random() * A.length); while (i === cur); show(i); };
   $("#again").addEventListener("click", random);
   mark(0); show(0, true);
