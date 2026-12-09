@@ -780,11 +780,11 @@ html:not(.go) .hcopy.ctr .cta>*{animation-play-state:paused}
 @media (max-width:640px) and (max-height:720px){.hz .stps{grid-template-columns:repeat(4,60px);gap:0 10px}.hz .stp{width:60px}.hz .stps .stp:nth-child(n+5){transform:translateX(35px)}}
 /* v8b: scroll entrances, simplified: each block rises a little, one after the other, nothing else */
 .rv,.rv.in{translate:none;clip-path:none;transition:none}
-[data-a]{translate:0 36px;transition:translate .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
-[data-a].in{translate:0 0}
-[data-a=text]{translate:0 100%;clip-path:inset(0 -80px 100% -80px);transition:translate .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms),clip-path .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
-[data-a=text].in{translate:0 0;clip-path:inset(-80px)}
-[data-a=rise]{translate:0 60px}
+html.anim [data-a]{translate:0 36px;transition:translate .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
+html.anim [data-a].in{translate:0 0}
+html.anim [data-a=text]{translate:0 100%;clip-path:inset(0 -80px 100% -80px);transition:translate .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms),clip-path .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
+html.anim [data-a=text].in{translate:0 0;clip-path:inset(-80px)}
+html.anim [data-a=rise]{translate:0 60px}
 @media (prefers-reduced-motion:reduce){
  .gl,.hero h1 .w,.fu,.pin,.hs{animation:none;opacity:1;transform:none}
  .pap.in,.pap.out,.fxb{animation-duration:.01s}
@@ -1063,10 +1063,10 @@ const ARCH = (() => { const A = [
   const els = [];
   PLAN.forEach(([s, list]) => { const sec = $(s); if (!sec) return; list.forEach(([q, a]) => sec.querySelectorAll(q).forEach(el => { if (el.dataset.a) return; el.dataset.a = a; els.push(el);
     if (a === "words") { const t = el.textContent; el.innerHTML = t.split(/(\s+)/).map((w, k) => /\s/.test(w) ? w : `<span class="wl"><span class="wv" style="--wi:${k / 2}">${w}</span></span>`).join(""); el.setAttribute("aria-label", t); } })); });
-  if (RM) els.forEach(el => el.classList.add("in"));
-  else { const io = new IntersectionObserver(es => { const v = es.filter(e => e.isIntersecting).map(e => e.target).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1);
-      v.forEach((el, k) => { el.style.setProperty("--i", k); el.classList.add("in"); io.unobserve(el); }); }, { rootMargin: "0px 0px -14% 0px", threshold: .01 });
-    els.forEach(el => io.observe(el)); } }
+  /* robust: a block is shown as soon as its top is in the lower part of the screen, checked on scroll and on a timer, so nothing can stay hidden */
+  if (!RM) { document.documentElement.classList.add("anim");
+    const chk = () => { const lim = innerHeight * .92; let k = 0; for (const el of els) { if (el.classList.contains("in")) continue; const r = el.getBoundingClientRect(); if (r.top < lim) { el.style.setProperty("--i", k++); el.classList.add("in"); } } };
+    let rq = 0; addEventListener("scroll", () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; chk(); }); }, { passive: true }); addEventListener("resize", chk); setInterval(chk, 700); chk(); } }
 
 /* share: copy the line */
 $("#copyb").addEventListener("click", e => { const t = $("#postline").textContent, b = e.currentTarget; const ok = () => { b.textContent = "Copied."; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copy text"; b.classList.remove("ok"); }, 1800); };
