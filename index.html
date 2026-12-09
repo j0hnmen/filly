@@ -900,7 +900,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 $$("[data-cta]").forEach(el => {
   const nav = el.dataset.cta === "nav";
   el.outerHTML = PLUGIN_URL
-    ? `<a class="pillx" href="${PLUGIN_URL}"${nav ? ' style="font-size:17px;padding:10px 18px 10px 14px;border-radius:14px"' : ""}><img src="assets/filly.webp" alt="">Get Filly</a>`
+    ? `<a class="pillx" href="${PLUGIN_URL}"${nav ? ' style="font-size:17px;padding:10px 18px 10px 14px;border-radius:14px"' : ""}><img src="assets/filly-btn.webp" alt="">Get Filly</a>`
     : `<span class="soon"${nav ? ' style="font-size:15px;padding:9px 16px;border-radius:14px"' : ""}><i></i>${nav ? "Coming soon" : "Coming soon to the Figma Community"}</span>`;
 });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
