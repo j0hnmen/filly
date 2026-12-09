@@ -758,6 +758,7 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
 </style>
 </head>
 <body>
+<script>requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("go")})});setTimeout(function(){document.documentElement.classList.add("go")},400)</script>
 <header class="nav">
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Filly, back to top"><img src="assets/logo.webp" alt="Filly" width="682" height="320"></a>
@@ -907,10 +908,8 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$(".rv").forEach(el => io.observe(el));
 const seen = (el, cb, th = .35) => new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), { threshold: th }).observe(el);
 
-/* entrances start on the first frames after the font is ready (1.2 s at most), never on images; each hero sheet waits for its own image */
-{ const root = document.documentElement, go = () => root.classList.add("go"), t = setTimeout(go, 1200);
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); go(); })));
-  $$("#stage .hs").forEach(h => { const i = h.querySelector("img"), ok = () => h.classList.add("ld"); i.complete && i.naturalWidth ? ok() : (i.addEventListener("load", ok, { once: true }), i.addEventListener("error", ok, { once: true })); }); }
+/* each hero sheet waits for its own image */
+$$("#stage .hs").forEach(h => { const i = h.querySelector("img"), ok = () => h.classList.add("ld"); i.complete && i.naturalWidth ? ok() : (i.addEventListener("load", ok, { once: true }), i.addEventListener("error", ok, { once: true })); });
 /* reveals: siblings come in one after the other */
 $$(".rv").forEach(el => { const sib = [...el.parentNode.children].filter(x => x.classList.contains("rv")); el.style.setProperty("--dl", (sib.indexOf(el) * .09) + "s"); });
 
