@@ -733,6 +733,7 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
  .hz .archb{text-align:left;align-self:center;padding:0 0 0 4px}
  .hz .archi{transform:translateX(calc(-100% - 80px))}
  .hero.lit .hz .archi{transform:none}
+ .hero .hcopy,.hero .sides{transform:none}
  .ah{margin:0;font-size:clamp(22px,2vw,30px);line-height:1.15}
  .ah span{display:block;font-size:.78em;margin-top:4px}
  .hz .stps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:start;gap:6px 10px;margin-top:clamp(14px,2.6svh,26px)}
@@ -758,12 +759,32 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
  .gl2{background:radial-gradient(closest-side,rgba(13,153,255,.12),transparent)!important}
  .glow{filter:none}
 }
+/* v7f (9 Dec, 21:57): phones — the hero recedes with the scroll as the sheet comes up; the archetype screen gets big stamps in a swipeable row */
+@media (max-width:760px){
+ .hero .hcopy{transform:translate3d(0,calc(var(--p,0)*-58svh),0) scale(calc(1 - var(--p,0)*.16));transform-origin:50% 0}
+ .hero .sides{transform:translate3d(0,calc(max(0,var(--p,0) - .35)*90svh),0)}
+ .hero.lit .hcopy,.hero.lit .sides{visibility:hidden}
+}
+@media (max-width:640px){
+ .hz{padding-top:12px;padding-bottom:14px}
+ .ah{margin-top:14px;font-size:20px}
+ .hz .stps{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin:10px calc(-1*var(--pad)) 0;padding:8px var(--pad) 6px;max-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent)}
+ .hz .stps::-webkit-scrollbar{display:none}
+ .hz .stp{flex:0 0 86px;width:86px;scroll-snap-align:center}
+ .hz .stp img{scale:.92}
+ .hz .stp[aria-pressed=true] img{scale:1.06}
+ .hz .arule{margin-top:8px;font-size:15px;min-height:calc(26px*1.1 + 8px + 20px + 2.9em)}
+ .hz .arule strong{font-size:26px}
+ .hz #again{margin-top:6px}
+}
+@media (max-width:640px) and (max-height:720px){.hz .stp{flex-basis:68px;width:68px}.ah{margin-top:10px;font-size:18px}.hz .arule strong{font-size:22px}.hz .arule{font-size:14px}}
 @media (prefers-reduced-motion:reduce){
  .gl,.hero h1 .w,.fu,.pin,.hs{animation:none;opacity:1;transform:none}
  .pap.in,.pap.out,.fxb{animation-duration:.01s}
  .pap.stamped .stmp{animation:none}
  .rv,.rv.in{translate:none;clip-path:none;transition:none}.fu,.nav,.sides .hs{animation:none}
  .hz .archi{transform:none}
+ .hero .hcopy,.hero .sides{transform:none}
  .hpinw{height:auto}.hero{position:relative;top:auto;height:auto}.hz{position:relative;inset:auto;height:calc(100svh - 65px);pointer-events:auto}.hz .feedw{transform:none}.hz .archb{opacity:1;transform:none}.archi{transform:none}.aanch{top:auto;bottom:calc(100svh - 65px)}
 }
 </style>
@@ -997,7 +1018,7 @@ const ARCH = (() => { const A = [
     setTimeout(() => { n.classList.add("in"); feed.appendChild(n); pap = n; setTimeout(() => { n.classList.remove("in"); fax.classList.remove("busy"); busy = false; stamp(n, 60); }, 520); }, old ? 260 : 0); }
   A.forEach((a, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "stp"; b.setAttribute("aria-label", a.n); b.setAttribute("aria-pressed", "false"); b.style.setProperty("--r", [-7, 5, -5, 6, -6, 7, -8][i] + "deg");
     b.innerHTML = `<img src="assets/st-${a.k}.webp" alt="" width="320" height="320">`;
-    b.addEventListener("click", () => show(i)); bar.appendChild(b); });
+    b.addEventListener("click", () => { show(i); if (VM.matches) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: RM ? "auto" : "smooth" }); }); bar.appendChild(b); });
   const random = () => { if (busy) return setTimeout(random, 400); let i; do i = Math.floor(Math.random() * A.length); while (i === cur); show(i); };
   $("#again").addEventListener("click", random);
   mark(0); show(0, true);
@@ -1009,7 +1030,7 @@ const ARCH = (() => { const A = [
       const s0 = Math.max(1, Math.min(2.6, (H - 16) / h, (fax.clientWidth - 24) / WF, (VM.matches ? 9e9 : 1000) / WF)), t0 = H + 12 - B + h * s0, t1 = H / 2 + h * s0 / 2 - B, p = cl(s / (vh * .7));
       const now = lit ? s > vh * .74 : s >= vh * .8, bw = Math.round(WF * s0), big = bw + "px", sc = "scale(" + (1 / s0).toFixed(5) + ")";
       cur = cur < 0 ? p : cur + (p - cur) * .16; if (Math.abs(p - cur) < .0008) cur = p;
-      const hz = fw.parentNode, dx = Math.round(hz.clientWidth / 2 - (fw.offsetLeft + fw.offsetWidth / 2)), tr = "translate3d(" + dx + "px," + (t0 + (t1 - t0) * cur).toFixed(2) + "px,0)";
+      const hz = fw.parentNode, dx = Math.round(hz.clientWidth / 2 - (fw.offsetLeft + fw.offsetWidth / 2)), tr = "translate3d(" + dx + "px," + (t0 + (t1 - t0) * cur).toFixed(2) + "px,0)"; fax.style.setProperty("--p", lit ? 1 : cur.toFixed(4));
       if (now !== lit) { lit = now; clearTimeout(tt); fax.classList.toggle("lit", lit);
         if (lit) { set = false; fw.style.transition = EZ; fw.style.transform = sc; tt = setTimeout(() => { set = true; fw.style.transition = ""; frame(); }, 540); }
         else { set = false; fw.style.transition = "none"; fbox.style.setProperty("--fw", big); zz(bw); fw.style.transform = sc; fw.offsetWidth; fw.style.transition = EZ; fw.style.transform = tr; tt = setTimeout(() => { fw.style.transition = ""; }, 540); } }
