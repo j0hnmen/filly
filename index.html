@@ -747,6 +747,17 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
  .hz .arule{min-height:calc(clamp(22px,min(2.6vw,4.6svh),36px)*1.1 + clamp(8px,1.6svh,14px) + 22px + 2.9em)}
 }
 .hero.lit .sides{visibility:hidden}
+/* v7e: lighter rendering for Safari / iPhone: no 3D context, no filters inside the summary sheet, glows without blur on phones */
+.pap{transform-style:flat}
+.pap .sum img{filter:none}
+.hz .feed,.pap img{filter:none}
+@media (max-width:760px){
+ .sum .bg{filter:none}
+ .sides .hs img{filter:none}
+ .gl{filter:none;background:radial-gradient(closest-side,rgba(162,89,255,.16),transparent)!important}
+ .gl2{background:radial-gradient(closest-side,rgba(13,153,255,.12),transparent)!important}
+ .glow{filter:none}
+}
 @media (prefers-reduced-motion:reduce){
  .gl,.hero h1 .w,.fu,.pin,.hs{animation:none;opacity:1;transform:none}
  .pap.in,.pap.out,.fxb{animation-duration:.01s}
