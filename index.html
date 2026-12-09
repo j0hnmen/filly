@@ -727,29 +727,11 @@ html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.g
  .hw2 h3{font-size:30px}
  .st2 li{column-gap:12px}.st2 li::before{font-size:28px}
 }
-@media (min-width:1100px){
- .hz{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,340px);column-gap:clamp(32px,4vw,64px);align-items:center;align-content:center;max-width:1560px;margin-inline:auto;left:0;right:0}
- .hz .feedw{flex:none;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 65px - 2*clamp(16px,3.6svh,44px));align-self:center}
- .hz .archb{text-align:left;align-self:center;padding:0 0 0 4px}
- .hz .archi{transform:translateX(calc(-100% - 80px))}
- .hero.lit .hz .archi{transform:none}
- .hero .hcopy,.hero .sides{transform:none}
- .hcopy.ctr .cta>*{animation:none}
- [data-a],[data-a] .wv{translate:none!important;scale:none!important;clip-path:none!important;transition:none!important}
- .ah{margin:0;font-size:clamp(22px,2vw,30px);line-height:1.15}
- .ah span{display:block;font-size:.78em;margin-top:4px}
- .hz .stps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:start;gap:6px 10px;margin-top:clamp(14px,2.6svh,26px)}
- .hz .stp{flex:none;width:100%;max-width:84px}
- .hz .arule{white-space:normal;max-width:none;margin-top:clamp(14px,2.6svh,26px);font-size:16px;min-height:calc(clamp(22px,min(2.6vw,4.6svh),36px)*1.1 + clamp(8px,1.6svh,14px) + 22px + 4.2em)}
- .hz .arule strong{font-size:clamp(24px,2.2vw,32px)}
- .hz #again{margin-top:clamp(10px,2svh,18px)}
-}
 @media (max-width:640px){
  .ah span{display:none}
  .hz .stps{flex-wrap:nowrap;gap:2px;max-width:none}.hz .stp{flex:1 1 0;min-width:0}
  .hz .arule{min-height:calc(clamp(22px,min(2.6vw,4.6svh),36px)*1.1 + clamp(8px,1.6svh,14px) + 22px + 2.9em)}
 }
-.hero.lit .sides{visibility:hidden}
 /* v7e: lighter rendering for Safari / iPhone: no 3D context, no filters inside the summary sheet, glows without blur on phones */
 .pap{transform-style:flat}
 .pap .sum img{filter:none}
@@ -800,6 +782,9 @@ html:not(.go) .hcopy.ctr .cta>*{animation-play-state:paused}
 .rv,.rv.in{translate:none;clip-path:none;transition:none}
 [data-a]{translate:0 36px;transition:translate .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
 [data-a].in{translate:0 0}
+[data-a=text]{translate:0 100%;clip-path:inset(0 -80px 100% -80px);transition:translate .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms),clip-path .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
+[data-a=text].in{translate:0 0;clip-path:inset(-80px)}
+[data-a=rise]{translate:0 60px}
 @media (prefers-reduced-motion:reduce){
  .gl,.hero h1 .w,.fu,.pin,.hs{animation:none;opacity:1;transform:none}
  .pap.in,.pap.out,.fxb{animation-duration:.01s}
@@ -1030,7 +1015,7 @@ const ARCH = (() => { const A = [
   let WF = 0; const VM = matchMedia("(max-width:640px)"), fw = $(".feedw"), fbox = $("#fax"), pre = () => VM.matches ? "sumv-" : "sum-";
   const mk = a => { const d = document.createElement("div"); d.className = "pap"; d.setAttribute("role", "img"); d.setAttribute("aria-label", "Summary sheet, " + a.n + "."); d.innerHTML = SHEET.html(a, VM.matches); return d; };
   const stamp = (el, ms) => setTimeout(() => el && el.classList.add("stamped"), RM ? 0 : ms);
-  const fit = () => { const v = VM.matches; fax.classList.toggle("vert", v); WF = Math.floor(Math.min(fw.clientWidth, fw.clientHeight * (v ? .8 : 16 / 9), 1100)); if (pap && cur >= 0 && pap.firstChild.classList.contains("v") !== v) pap.innerHTML = SHEET.html(A[cur], v); };
+  const fit = () => { const v = VM.matches; fax.classList.toggle("vert", v); WF = Math.floor(Math.min(fw.clientWidth, fw.clientHeight * (v ? .8 : 16 / 9), 900)); if (pap && cur >= 0 && pap.firstChild.classList.contains("v") !== v) pap.innerHTML = SHEET.html(A[cur], v); };
   new ResizeObserver(() => fit()).observe(fw); VM.addEventListener("change", () => fit());
   const mark = i => { [...bar.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); rule.innerHTML = "<strong>" + A[i].n + "</strong><b>What gets you there</b>" + A[i].rule;
     $("#shareimg").src = "assets/sum-" + A[i].k + ".webp"; $("#postline").textContent = "My Figma just got Filed. " + ["58,869 layers, 5,532", "18,902 layers, 640", "31,480 layers, 14,377", "14,620 layers, 2,140", "21,300 layers, 3,012", "15,940 layers, 2,205", "29,188 layers, 16,930"][i] + " of them still unnamed. Turns out it’s " + (/^[AEIOU]/.test(A[i].n) ? "an " : "a ") + A[i].n + ". 📠 #Filly"; };
@@ -1070,17 +1055,17 @@ const ARCH = (() => { const A = [
 /* scroll entrances: every block of every section arrives on its own, in reading order, without opacity.
    rise = masked line coming up, words = title word by word, pop = scale from 0, card = big block coming up, side = from the right */
 { const PLAN = [
-    ["#fix-it", [[".hds", "rise"], [".player", "rise"]]],
-    ["#share", [[".copy", "rise"], [".sharev", "rise"]]],
-    ["#how", [["h2", "rise"], [".hw", "rise"]]],
-    ["#faq", [["h2", "rise"], ["h2 + div", "rise"], [".support", "rise"]]],
-    ["#get", [[".fpill", "rise"], [".lockf", "rise"], ["[data-cta]", "rise"], [".fnote", "rise"]]]];
+    ["#fix-it", [[".hd .chipx", "text"], [".hd h2:not(.vh)", "text"], [".hd .pillx", "text"], [".hd .lead", "text"], [".player", "rise"]]],
+    ["#share", [[".chipx", "text"], ["h2", "text"], [".lead", "text"], [".sharev", "rise"]]],
+    ["#how", [["h2", "text"], [".hw", "rise"]]],
+    ["#faq", [["h2", "text"], ["h2 + div", "rise"], [".support", "text"]]],
+    ["#get", [[".fpill", "text"], [".lockf", "rise"], ["[data-cta]", "rise"], [".fnote", "text"]]]];
   const els = [];
   PLAN.forEach(([s, list]) => { const sec = $(s); if (!sec) return; list.forEach(([q, a]) => sec.querySelectorAll(q).forEach(el => { if (el.dataset.a) return; el.dataset.a = a; els.push(el);
     if (a === "words") { const t = el.textContent; el.innerHTML = t.split(/(\s+)/).map((w, k) => /\s/.test(w) ? w : `<span class="wl"><span class="wv" style="--wi:${k / 2}">${w}</span></span>`).join(""); el.setAttribute("aria-label", t); } })); });
   if (RM) els.forEach(el => el.classList.add("in"));
   else { const io = new IntersectionObserver(es => { const v = es.filter(e => e.isIntersecting).map(e => e.target).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1);
-      v.forEach((el, k) => { el.style.setProperty("--i", k); el.classList.add("in"); io.unobserve(el); }); }, { rootMargin: "0px 0px -10% 0px", threshold: .01 });
+      v.forEach((el, k) => { el.style.setProperty("--i", k); el.classList.add("in"); io.unobserve(el); }); }, { rootMargin: "0px 0px -14% 0px", threshold: .01 });
     els.forEach(el => io.observe(el)); } }
 
 /* share: copy the line */
