@@ -720,7 +720,7 @@ body.noplug #reopen{display:inline-flex}
 .pap.stamped .stmp{visibility:visible;animation:slam .34s cubic-bezier(.2,1.5,.45,1) both}
 @keyframes slam{from{transform:scale(2.1) rotate(-16deg)}to{transform:none}}
 /* v7b (9 Dec, 21:27): entrances wait for the page to be ready (no pop on phones); archetypes side by side on desktop; phone fixes */
-html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.go) .nav,html:not(.go) .gl{animation-play-state:paused}
+html:not(.go) .hero h1 .w,html:not(.go) .fu,html:not(.go) .sides .hs,html:not(.go) .gl,.sides .hs:not(.ld){animation-play-state:paused}
 @media (max-width:760px){
  .hw2 .hw-p.on{grid-template-columns:minmax(0,1fr);gap:24px}
  .hw2 .hw-p.on>.hw-v{grid-column:1;grid-row:auto;width:100%;max-width:300px;margin-inline:auto}
@@ -907,9 +907,10 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$(".rv").forEach(el => io.observe(el));
 const seen = (el, cb, th = .35) => new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), { threshold: th }).observe(el);
 
-/* entrances start once fonts and the hero sheets are ready, so nothing plays (and pops) while a phone is still loading */
-{ const root = document.documentElement, go = () => root.classList.add("go"); setTimeout(go, 3000);
-  Promise.all([document.fonts ? document.fonts.ready : 0, ...$$("#stage img").map(i => i.decode ? i.decode().catch(() => 0) : 0)]).then(() => requestAnimationFrame(() => requestAnimationFrame(go))); }
+/* entrances start on the first frames after the font is ready (1.2 s at most), never on images; each hero sheet waits for its own image */
+{ const root = document.documentElement, go = () => root.classList.add("go"), t = setTimeout(go, 1200);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); go(); })));
+  $$("#stage .hs").forEach(h => { const i = h.querySelector("img"), ok = () => h.classList.add("ld"); i.complete && i.naturalWidth ? ok() : (i.addEventListener("load", ok, { once: true }), i.addEventListener("error", ok, { once: true })); }); }
 /* reveals: siblings come in one after the other */
 $$(".rv").forEach(el => { const sib = [...el.parentNode.children].filter(x => x.classList.contains("rv")); el.style.setProperty("--dl", (sib.indexOf(el) * .09) + "s"); });
 
